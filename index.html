@@ -113,6 +113,8 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--red);flex:none;ma
 <style>
 #plan main,#book main{padding-top:calc(24px + env(safe-area-inset-top))}
 .big{font-size:clamp(32px,9vw,44px)}
+.wk{width:100%;border-collapse:collapse;margin:14px 0 18px}.wk th,.wk td{text-align:left;vertical-align:top;padding:10px 0;border-bottom:1px solid var(--line)}.wk thead th{color:var(--soft);font-size:17px;font-weight:400;padding:4px 0}.wk tbody th{font-weight:500;padding-top:19px;width:112px}
+.wk select{display:block;width:100%;min-height:44px;font-size:18px}.wk select+select{margin-top:8px}.wk .all{padding:19px 0 19px 12px}.wkl{margin:34px 0 -18px}
 .how{margin:8px 0 14px;padding-left:1.3em}.how li{margin:4px 0}.btn:disabled{opacity:.45}
 .bar{height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
 .week{padding:18px 0 6px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
@@ -165,6 +167,7 @@ dialog a.i{display:block;padding:10px 0;border-bottom:1px solid var(--line);colo
   <label class="set"><span>Show the book’s instructions (in red)</span><input type="checkbox" id="sRub"></label>
   <label class="set"><span>Always open the Litany</span><input type="checkbox" id="sLit"></label>
   <div class="set"><span>Weekday Bible readings at</span><select id="sAt" aria-label="Weekday Bible readings at"><option value="m">Morning</option><option value="e">Evening</option></select></div>
+  <div class="set"><span>Prayers for each weekday</span><a class="btn" id="sWeek" href="#book-week">Choose</a></div>
   <p class="small" id="sync" style="margin-top:14px"></p>
   <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn on" id="setDone">Done</button></div>
 </dialog>

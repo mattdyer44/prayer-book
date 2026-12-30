@@ -110,7 +110,7 @@ async function renderOffice() {
     `<p><strong>Psalms:</strong> ${here && !P.alt.psalms ? nice(row.ps) : [...new Set(pbook.filter(b => b[0] === 'ps').map(b => b[1].replace('Psalm ', '')))].join(', ')}</p>` +
     (H && row ? `<p class="small">A holy day: the lessons come from the prayer book.</p>` : '');
 
-  const S = O.find(o => o.id === 'sentences'), V = O.find(o => o.id === 'venite'), steps = O.find(o => o.id === office).steps;
+  const S = O.find(o => o.id === 'sentences'), V = O.find(o => o.id === 'venite'), steps = weekSteps(O);
   const collect = id => propers.find(p => p.id === id);
   const slot = {
     sentence: () => {
@@ -141,12 +141,14 @@ async function renderOffice() {
     const wk = plan.filter(r => r.d < iso(day) && r.d >= iso(day - 5)), left = wk.filter(r => !isDone(r.d));
     return `<div class="note"><p>${sat ? 'Saturday has no assigned reading.' : 'No reading is assigned today.'} ${left.length ? 'Still open from this week:' : 'You’re caught up for the week.'}</p>${left.map(r => tick(r.d, planLinks(r))).join('')}</div>`;
   }
+  const w0 = steps.find(s => WEEK[s.id])?.id;
   const html = steps.filter(s => (!s.only || I.lessons === s.only) && !(s.id === 'lesson2' && !L)).map(s => {
     const inner = s.parts.map(p => p.slot ? slot[p.slot]() : p.alt ? altHtml(office + '-' + s.id, p.alt.map(a => [a.name, blocks(a.blocks, true)])) : blocks(p.blocks, true)).join('');
     const title = s.id === 'lesson1' && !L ? 'Readings' : s.title;
     const head = `<h2>${esc(title)}</h2>`, help = s.help ? `<p class="help">${esc(s.id === 'psalms' && here && !P.alt.psalms ? 'One whole psalm from your reading plan.' : s.id === 'lesson1' && !L ? '' : s.help)}</p>` : '';
-    return s.optional ? `<section class="step" id="s-${s.id}" data-t="${esc(title)}"><details ${s.id === 'litany' && P.lit ? 'open' : ''}><summary>${head}</summary>${help}<div class="body">${inner}</div></details>${help && `<p class="help">Optional.</p>`}</section>`
-      : `<section class="step" id="s-${s.id}" data-t="${esc(title)}">${head}${help}<div class="body">${inner}</div></section>`;
+    const wk = s.id === w0 ? `<p class="small wkl">${picks(day) ? `Your choice for ${I.wd}.` : ''} <a href="#book-week">${picks(day) ? 'Change your week' : 'Choose prayers for each weekday'}</a></p>` : '';
+    return wk + (s.optional ? `<section class="step" id="s-${s.id}" data-t="${esc(title)}"><details ${s.id === 'litany' && P.lit ? 'open' : ''}><summary>${head}</summary>${help}<div class="body">${inner}</div></details>${help && `<p class="help">Optional.</p>`}</section>`
+      : `<section class="step" id="s-${s.id}" data-t="${esc(title)}">${head}${help}<div class="body">${inner}</div></section>`);
   }).join('');
   $('steps').innerHTML = html + `<p class="end">Here ends ${eve ? 'Evening' : 'Morning'} Prayer.</p><p class="small" style="text-align:center;margin-top:18px"><a href="#book-app">About this app</a></p>`;
   for (const el of $('steps').querySelectorAll('[data-pass]')) {
@@ -154,6 +156,43 @@ async function renderOffice() {
     el.innerHTML = '<p class="small">Loading…</p>';
     passage(v[0] === '[' ? JSON.parse(v) : parse(v), el.dataset.v).then(h => { el.innerHTML = h; }, () => { el.innerHTML = '<p class="small">This passage could not load. Check your connection, then open the page again.</p>'; });
   }
+}
+/* ---------- which of the later prayers to use on each weekday ---------- */
+const WEEK = { authority: 'Civil authority', ministers: 'Ministers and people', conditions: 'All conditions of men', congress: 'Congress', litany: 'The Litany' };
+const WD = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const SUGGEST = { 1: ['authority'], 2: ['ministers'], 3: ['litany'], 4: ['conditions'], 5: ['litany'] };
+const picks = n => { const a = (P.week?.[dow(n)] || []).filter(x => WEEK[x]); return a.length ? a : null; };
+function weekSteps(O) {
+  const all = O.find(o => o.id === office).steps, mine = picks(day);
+  if (!mine) return all;
+  const find = id => all.find(s => s.id === id) || O.filter(o => o.steps).flatMap(o => o.steps).find(s => s.id === id);
+  // chosen prayers show in full; in the evening the Litany stays folded, since it is long
+  const chosen = mine.map(id => ({ ...find(id), optional: id === 'litany' && office === 'evening' }));
+  const at = all.findIndex(s => WEEK[s.id]);
+  return [...all.slice(0, at), ...chosen, ...all.slice(at).filter(s => !WEEK[s.id])];
+}
+function renderWeek(m) {
+  const opts = (on, first, skip) => `<option value="">${first}</option>` + Object.entries(WEEK).filter(([k]) => k !== skip).map(([k, t]) => `<option value="${k}" ${k === on ? 'selected' : ''}>${t}</option>`).join('');
+  const row = d => {
+    const [a, b] = P.week?.[d] || [];
+    return `<tr><th scope="row">${WD[d]}</th><td><select data-wk="${d}" data-n="0" aria-label="${WD[d]} prayer">${opts(a, 'All prayers')}</select>` +
+      (a ? `<select data-wk="${d}" data-n="1" aria-label="${WD[d]} second prayer">${opts(b, 'Add a second prayer', a)}</select>` : '') + '</td></tr>';
+  };
+  m.innerHTML = shell('', '#today', 'Prayer') + `<h1 class="big">Prayers for the week</h1>
+    <p style="margin-top:12px">These are the prayers for others near the end of the service. The 1874 book uses them all. In private prayer you can choose one or two for each weekday.</p>
+    <table class="wk"><thead><tr><th scope="col">Day</th><th scope="col">Prayer</th></tr></thead><tbody>${[1, 2, 3, 4, 5].map(row).join('')}<tr><th scope="row">Weekend</th><td class="all">All prayers</td></tr></tbody></table>
+    <div class="note"><p>The Litany is the traditional choice for Wednesday and Friday.</p></div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="wkS">Use a suggested week</button><button class="btn" id="wkA">All prayers every day</button></div>
+    <p class="small" style="margin-top:16px">Your choices save by themselves on this device. They apply to Morning and Evening Prayer. In the evening, tap the Litany’s heading to open it. The rest of the service stays the same.</p>`;
+  const save = w => { P.week = w; savePrefs(); stale = true; };
+  m.querySelectorAll('[data-wk]').forEach(el => { el.onchange = () => {
+    const d = el.dataset.wk, n = +el.dataset.n, a = [...(P.week?.[d] || [])];
+    if (n) a[1] = el.value; else { a[0] = el.value; if (a[1] === a[0]) a[1] = ''; }
+    save({ ...P.week, [d]: a[0] ? a.filter(Boolean) : [] });
+    renderWeek(m); m.querySelector(`[data-wk="${d}"][data-n="${n}"]`)?.focus({ preventScroll: true });
+  }; });
+  $('wkS').onclick = () => { save(JSON.parse(JSON.stringify(SUGGEST))); renderWeek(m); };
+  $('wkA').onclick = () => { save({}); renderWeek(m); };
 }
 function altHtml(key, opts) {
   const on = Math.min(P.alt[key] || 0, opts.length - 1);
@@ -263,6 +302,7 @@ async function renderBook(sub) {
       $('q').value = q; $('q').oninput = e => { q = e.target.value; find(B); }; find(B);
       return;
     }
+    if (sub === 'week') return renderWeek(m);
     if (sub === 'app') {
       m.innerHTML = shell('') + `<h1 class="big" style="margin-bottom:14px">About this app</h1>
         <p>This is an unofficial, modernized adaptation of the 1874 Book of Common Prayer of the Reformed Episcopal Church. That church did not produce, review, or endorse it.</p>
@@ -332,7 +372,7 @@ async function route() {
   if (h === 'morning' || h === 'evening') office = h;
   if (h.startsWith('read-') && !leaving.startsWith('read-') && leaving) from = leaving === 'plan' ? '#plan' : leaving === 'bible' ? '#bible' : '#today';
   for (const x of ['office', 'plan', 'book']) $(x).hidden = x !== t;
-  const lit = h.startsWith('read-') ? (from === '#plan' ? 'plan' : from === '#today' ? 'office' : 'book') : t;
+  const lit = h === 'book-week' ? 'office' : h.startsWith('read-') ? (from === '#plan' ? 'plan' : from === '#today' ? 'office' : 'book') : t;
   for (const x of ['office', 'plan', 'book']) x === lit ? $('n-' + x).setAttribute('aria-current', 'page') : $('n-' + x).removeAttribute('aria-current');
   $('jump').hidden = t !== 'office';
   drawn = h;
@@ -370,6 +410,7 @@ $('stepList').onclick = e => { const a = e.target.closest('[data-to]'); if (!a) 
 for (const d of ['dSteps', 'dSet']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
 $('n-set').onclick = () => $('dSet').showModal();
 $('setDone').onclick = () => $('dSet').close();
+$('sWeek').onclick = () => $('dSet').close();
 function apply() {
   document.documentElement.style.setProperty('--fs', P.fs + 'px');
   document.body.classList.toggle('nohelp', !P.help); document.body.classList.toggle('norub', !P.rub);
