@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book of Common Prayer (1874, contemporary)</title>
+<meta name="description" content="Morning and Evening Prayer for each day, from the 1874 Reformed Episcopal Book of Common Prayer in contemporary language. An unofficial edition.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Prayer Book">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:"EB Garamond";src:url(garamond.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(garamond-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161211);--ink:light-dark(#221816,#eee6df);--soft:light-dark(#6d5c57,#b3a49c);--red:light-dark(#961c1c,#f08f7f);--line:light-dark(#e6dcd8,#3a2f2c);--tint:light-dark(#faf1ee,#241c1a);--fs:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.5 "EB Garamond",Georgia,serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1,h2,h3{font-weight:500;line-height:1.15;margin:0}
+p{margin:0 0 .55em}
+.sc{font-variant-caps:small-caps}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);font-size:17px;text-decoration:none;color:var(--ink)}
+.btn.on{background:var(--red);border-color:var(--red);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.small{font-size:17px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sky{position:relative;overflow:hidden;--sky:#f6cf7c;--t:#4a1010;--h1:#d98148;--h2:#a83c28;--h3:#6b1717;--orb:#fff6d2;background:var(--sky);color:var(--t)}
+.sky.eve{--sky:#1b2750;--t:#f5ecd6;--h1:#2c3b72;--h2:#141d42;--h3:#0b1129;--orb:#f5ecd6}
+.sky svg{position:absolute;inset:auto 0 0;width:100%;height:100%;display:block}
+.sky .in{position:relative;max-width:680px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px 122px}
+.sky .date{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:18px}
+.sky .date button{width:44px;height:44px;font-size:26px;line-height:1;border-radius:50%}
+.sky label{position:relative;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:8px}
+.sky label input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.sky h1{font-size:clamp(32px,9.5vw,46px);margin:10px 0 6px;text-wrap:balance}
+.sky .fe{font-size:19px;line-height:1.3;max-width:23ch}
+.eve .stars{display:block}.stars{display:none}
+.eve .steeple{fill:var(--h3)}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;font-size:18px}
+.seg button{min-height:46px;padding:0 18px}
+.seg button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+#office .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:18px 0 4px}
+.today{margin:14px 0 0;padding:14px 16px;background:var(--tint);border-radius:12px;font-size:18px}
+.today p{margin:0 0 4px}
+</style>
+<div id="office">
+  <div class="sky" id="sky">
+    <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="332" cy="146" r="32" fill="var(--orb)"/>
+      <g class="stars" fill="var(--orb)"><circle cx="292" cy="84" r="1.4"/><circle cx="352" cy="92" r="1.2"/><circle cx="384" cy="74" r="1.4"/><circle cx="268" cy="122" r="1"/><circle cx="386" cy="122" r="1"/><circle cx="318" cy="66" r="1"/></g>
+      <path d="M0 190Q60 160 130 182T270 178T400 170V260H0Z" fill="var(--h1)"/>
+      <path d="M0 214Q80 188 170 208T330 200T400 208V260H0Z" fill="var(--h2)"/>
+      <g class="steeple" fill="var(--h3)"><path d="M72 226V204H84V188L90 166L96 188V204H122V230Z"/><path d="M89 158h2v10h-2zM86.5 161h7v2h-7z"/></g>
+      <path d="M0 236Q110 212 210 232T400 226V260H0Z" fill="var(--h3)"/>
+    </svg>
+    <div class="in">
+      <div class="date"><button id="prev" aria-label="Previous day">‹</button><label><span id="date"></span><input type="date" id="pick" aria-label="Choose a date"></label><button id="next" aria-label="Next day">›</button></div>
+      <h1 id="title">Morning Prayer</h1>
+      <div class="fe" id="feast"></div>
+    </div>
+  </div>
+  <main>
+    <div class="top"><div class="seg" role="group" aria-label="Service"><button id="bm">Morning</button><button id="be">Evening</button></div><button class="btn" id="backToday" hidden>Go to today</button></div>
+    <div class="today" id="today"></div>
+    <div id="steps"></div>
+  </main>
+</div>
+<style>
+.step{padding-top:38px}
+.step>h2,.step>details>summary h2{font-size:1.4em;color:var(--red)}
+.help{font-size:17px;color:var(--soft);margin:4px 0 0}
+.body{margin-top:12px}
+.r{color:var(--red);font-size:.86em;line-height:1.4}
+.norub .step .r{display:none}
+.nohelp .help{display:none}
+.resp{font-weight:600}
+.who{font-weight:400;font-style:italic;color:var(--red)}
+.cite{display:block;text-align:right;font-style:italic;font-size:.86em;color:var(--soft)}
+.h3{text-align:center;font-size:1.02em;margin:1.3em 0 .5em}
+.h2{text-align:center;color:var(--red);font-size:1.25em;margin:2em 0 .4em}
+.ps{text-align:center;color:var(--red);margin:1.4em 0 .3em;font-size:1.1em}
+.pt{text-align:center;font-style:italic;font-size:.84em;color:var(--soft);line-height:1.35}
+.v{padding-left:1.9em;text-indent:0;position:relative}
+.v b{position:absolute;left:0;font-weight:400;color:var(--red);font-size:.8em;line-height:1.9}
+.lead::first-letter{color:var(--red);font-size:2.9em;float:left;line-height:.82;padding:.05em .07em 0 0}
+.pass sup{color:var(--red);font-size:.62em;line-height:0;margin-right:.18em}
+.pass{line-height:1.6}
+.alts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.note{background:var(--tint);border-radius:12px;padding:14px 16px;font-size:18px}
+.note p:last-child{margin:0}
+details>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline;min-height:44px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"Open";color:var(--red);font-size:17px;text-decoration:underline;flex:none}
+details[open]>summary::after{content:"Close"}
+.done{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:18px;font-size:19px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--red);flex:none;margin:0}
+.end{margin-top:44px;text-align:center;color:var(--soft)}
+</style>
+<style>
+#plan main,#book main{padding-top:calc(24px + env(safe-area-inset-top))}
+.big{font-size:clamp(32px,9vw,44px)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.week{padding:18px 0 6px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.week h3{font-size:19px;color:var(--soft)}
+.week.now h3{color:var(--red);font-weight:600}
+.day{display:grid;grid-template-columns:40px 68px 1fr;align-items:start;padding:7px 0;font-size:18px}
+.day label{display:grid;place-items:center;height:30px}
+.day .dt{color:var(--soft);padding-top:1px}
+.day .l{display:flex;flex-wrap:wrap;gap:2px 16px}
+.day .l a{padding:1px 0 5px}
+.day .h{width:100%;color:var(--soft);font-size:16px;line-height:1.3}
+#q{width:100%;min-height:48px;border:1px solid var(--line);border-radius:24px;background:var(--bg);padding:0 18px;font-size:18px;margin:16px 0 6px}
+.list h2{font-size:18px;color:var(--soft);margin:26px 0 2px}
+.list a.i{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:50px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:20px;line-height:1.25}
+.list a.i span{color:var(--soft);font-size:17px;flex:none}
+.hit{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:18px;line-height:1.4}
+.hit b{display:block;color:var(--red);font-weight:500}
+mark{background:light-dark(#ffe28a,#6b4a12);color:inherit}
+.bk{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+select{min-height:44px;border:1px solid var(--line);border-radius:22px;background:var(--bg);padding:0 14px;font-size:17px;max-width:100%}
+.flash{background:light-dark(#fff0bd,#4b3612)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:34px}
+</style>
+<div id="plan" hidden><main></main></div>
+<div id="book" hidden><main></main></div>
+<style>
+nav{position:fixed;inset:auto 0 0;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--line);z-index:5}
+nav div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav a,nav button{min-height:62px;display:grid;place-content:center;justify-items:center;gap:2px;font-size:16px;color:var(--soft);text-decoration:none;line-height:1}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:var(--red);font-weight:600}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 32px));max-height:82vh;padding:20px;overflow:auto}
+dialog::backdrop{background:#0008}
+dialog h2{font-size:26px;margin-bottom:8px}
+dialog a.i{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:19px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--line);font-size:18px;line-height:1.25}
+#jump{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 2px 10px #0003}
+</style>
+<button class="btn on" id="jump">Steps</button>
+<nav aria-label="Main"><div>
+  <a href="#today" id="n-office"><svg viewBox="0 0 24 24"><path d="M4 19h16M6.5 19a5.5 5.5 0 0 1 11 0M12 6v3M4.5 11.5l2 1.6M19.5 11.5l-2 1.6"/></svg>Pray</a>
+  <a href="#plan" id="n-plan"><svg viewBox="0 0 24 24"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6.5h8M12 12.5h8M12 18.5h8"/></svg>Readings</a>
+  <a href="#book" id="n-book"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6zM12 6v13"/></svg>Book</a>
+  <button id="n-set"><svg viewBox="0 0 24 24"><path d="M3 18L8 6l5 12M4.7 14h6.6M15 18l3-7 3 7M16 15.8h4"/></svg>Text</button>
+</div></nav>
+<dialog id="dSteps" aria-label="Steps"><h2>Go to</h2><div id="stepList"></div></dialog>
+<dialog id="dSet" aria-label="Settings"><h2>Text and settings</h2>
+  <div class="set"><span>Text size</span><span class="row"><button class="btn" id="sm" aria-label="Smaller text">A−</button><button class="btn" id="lg" aria-label="Larger text">A+</button></span></div>
+  <label class="set"><span>Show short explanations</span><input type="checkbox" id="sHelp"></label>
+  <label class="set"><span>Show the book’s instructions (in red)</span><input type="checkbox" id="sRub"></label>
+  <label class="set"><span>Always open the Litany</span><input type="checkbox" id="sLit"></label>
+  <div class="set"><span>Weekday Bible readings at</span><select id="sAt" aria-label="Weekday Bible readings at"><option value="m">Morning</option><option value="e">Evening</option></select></div>
+  <p class="small" id="sync" style="margin-top:14px"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn on" id="setDone">Done</button></div>
+</dialog>
+<script src="calendar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
