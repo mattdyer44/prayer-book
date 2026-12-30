@@ -172,7 +172,7 @@ async function renderPlan() {
   const rows = plan.filter(r => r.d.startsWith(yr)), weeks = [];
   rows.forEach((r, i) => { if (i % 5 === 0) weeks.push([]); weeks.at(-1).push(r); });
   m.innerHTML = `<h1 class="big">Three-year reading plan</h1><p class="small" style="margin:8px 0 0">Monday to Friday: an Old Testament chapter, a New Testament chapter, and a psalm. Saturdays are for catching up.</p>
-    <div class="bar"><i id="pbar"></i></div><p class="small" id="cnt"></p>
+    <div class="bar"><i id="pbar"></i></div><p class="small" id="cnt" style="margin-bottom:4px"></p><p class="small" style="margin:0 0 14px"><a href="#backup">Back up or restore your progress</a></p>
     <div class="row">${[2027, 2028, 2029].map((y, i) => `<button class="btn ${y === yr ? 'on' : ''}" data-yr="${y}" aria-pressed="${y === yr}">Year ${i + 1}</button>`).join('')}</div>` +
     weeks.map((w, i) => {
       const mon = fromIso(w[0].d), now = t >= w[0].d && t <= iso(mon + 6), [, mm, dd] = ymd(mon);
@@ -183,6 +183,66 @@ async function renderPlan() {
     }).join('');
   counts();
   const cur = m.querySelector('.week.now'); if (cur) cur.scrollIntoView(); else scrollTo(0, 0);
+}
+
+/* ---------- backup and restore: a small file the reader keeps ---------- */
+const BK = 'prayer-book-progress.txt';
+const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const ticked = () => Object.keys(done).filter(isDone).length;
+const nDays = n => `${n} ${n === 1 ? 'day' : 'days'}`;
+function lastBackup() {
+  const b = get('bcp-backup', null);
+  if (!b?.at) return 'No backup has been made on this device yet.';
+  return `Last backup from this device: ${new Date(b.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}, with ${nDays(b.n)} checked.`;
+}
+async function renderBackup() {
+  const m = $('plan').firstElementChild;
+  try { plan = await data('plan'); } catch { m.innerHTML = '<p>This page could not load. Check your connection and try again.</p>'; return; }
+  const n = ticked();
+  m.innerHTML = shell('', '#plan', 'Readings') + `<h1 class="big">Back up your progress</h1>
+    <p style="margin-top:12px">Your checkmarks save by themselves on this device. A backup is a small file that protects them if you lose or replace it, and lets you move them to another device.</p>
+    <div class="note"><p>${nDays(n)} checked on this device.</p><p id="bkLast">${lastBackup()}</p></div>
+    <h2 style="margin-top:28px">Back up</h2>
+    <ol class="how">${iphone ? `<li>Tap <strong>Back up now</strong>.</li><li>Choose <strong>Save to Files</strong>, then pick a folder in iCloud Drive.</li><li>Tap <strong>Save</strong>. If it asks about an older backup, choose <strong>Replace</strong>.</li>`
+      : `<li>Choose <strong>Back up now</strong>. The file goes to your Downloads folder.</li><li>Move it somewhere safe, such as a cloud drive.</li><li>Keep the newest file. You can delete older ones.</li>`}</ol>
+    <p><button class="btn on" id="bkGo" ${n ? '' : 'disabled'}>Back up now</button></p><p class="small" id="bkMsg" role="status">${n ? '' : 'There’s nothing to back up until you check off a day.'}</p>
+    <h2 style="margin-top:28px">Restore</h2>
+    <ol class="how"><li>Open this page on the device you want to use.</li><li>Tap <strong>Choose backup file</strong> and pick <strong>${BK}</strong>.</li></ol>
+    <p>Restoring adds the backup to what’s already here. If a day was changed in both places, the newer change is kept.</p>
+    <p><button class="btn" id="rsGo">Choose backup file</button><input type="file" id="rsFile" accept=".txt,text/plain" hidden></p><p class="small" id="rsMsg" role="status"></p>
+    <p class="small" style="margin-top:24px">The file holds only your checkmarks and their dates. Settings such as text size aren’t included.</p>`;
+  $('bkGo').onclick = backUp;
+  $('rsGo').onclick = () => $('rsFile').click();
+  $('rsFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) restore(f); };
+}
+async function backUp() {
+  const n = ticked(), file = new File([JSON.stringify({ app: 'prayer-book', version: 1, saved: new Date().toISOString(), done }, null, 1)], BK, { type: 'text/plain' });
+  const ok = t => { put('bcp-backup', { at: Date.now(), n }); $('bkLast').textContent = lastBackup(); $('bkMsg').textContent = t; };
+  if (iphone && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); ok('Done. If you chose Save to Files, your backup is in the folder you picked.'); }
+    catch (e) { $('bkMsg').textContent = e.name === 'AbortError' ? 'No backup was made.' : 'The backup didn’t work. Please try again.'; }
+    return;
+  }
+  const a = document.createElement('a'), u = URL.createObjectURL(file);
+  a.href = u; a.download = BK; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  ok('Done. Look for the file in your Downloads folder.');
+}
+async function restore(file) {
+  const say = t => { $('rsMsg').textContent = t; };
+  let b; try { b = file.size < 2e6 && JSON.parse(await file.text()); } catch {}
+  if (b?.app !== 'prayer-book' || !b.done || typeof b.done !== 'object') return say('That isn’t a prayer book backup. Nothing was changed.');
+  const days = new Set(plan.map(r => r.d)), now = Date.now(), before = ticked(); let seen = 0;
+  for (const d of Object.keys(b.done)) {
+    const x = b.done[d];
+    if (!days.has(d) || typeof x?.v !== 'boolean' || !Number.isFinite(x.at)) continue;
+    seen++; const at = Math.min(x.at, now);
+    if (!done[d] || at > done[d].at) done[d] = { v: x.v, at };
+  }
+  if (!seen) return say('That backup has no checkmarks in it. Nothing was changed.');
+  put('bcp-done', done); push(); stale = true;
+  const n = ticked();
+  await renderBackup();
+  $('rsMsg').textContent = n === before ? `Restored. This device already had everything, with ${nDays(n)} checked.` : `Restored. This device now has ${nDays(n)} checked.`;
 }
 
 /* ---------- the book, its search, the calendar and the Bible ---------- */
@@ -268,7 +328,7 @@ async function route() {
   const h = location.hash.slice(1) || 'today', leaving = drawn;
   if (leaving) where[leaving] = scrollY;
   let t = 'office';
-  if (h === 'plan') t = 'plan'; else if (/^(book|bible|calendar|read-)/.test(h)) t = 'book';
+  if (h === 'plan' || h === 'backup') t = 'plan'; else if (/^(book|bible|calendar|read-)/.test(h)) t = 'book';
   if (h === 'morning' || h === 'evening') office = h;
   if (h.startsWith('read-') && !leaving.startsWith('read-') && leaving) from = leaving === 'plan' ? '#plan' : leaving === 'bible' ? '#bible' : '#today';
   for (const x of ['office', 'plan', 'book']) $(x).hidden = x !== t;
@@ -277,6 +337,7 @@ async function route() {
   $('jump').hidden = t !== 'office';
   drawn = h;
   if (t === 'office') { if (!$('steps').firstChild || stale) { stale = false; await renderOffice(); } if (drawn === h) scrollTo(0, where[h] || 0); return; }
+  if (h === 'backup') { await renderBackup(); scrollTo(0, 0); return; }
   if (t === 'plan') { const y = where.plan; await renderPlan(); if (y != null && drawn === h) scrollTo(0, y); return; }
   if (h.startsWith('read-')) { const m = h.match(/^read-(.+)-(\d+)$/); if (m) await renderRead(m[1], +m[2]); scrollTo(0, 0); return; }
   const kept = await renderBook(h === 'book' ? '' : h.replace(/^book-/, ''));
