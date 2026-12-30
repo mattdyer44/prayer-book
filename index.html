@@ -40,6 +40,7 @@ p{margin:0 0 .55em}
 .sky{position:relative;overflow:hidden;--sky:#f6cf7c;--t:#4a1010;--h1:#d98148;--h2:#a83c28;--h3:#6b1717;--orb:#fff6d2;background:var(--sky);color:var(--t)}
 .sky.eve{--sky:#1b2750;--t:#f5ecd6;--h1:#2c3b72;--h2:#141d42;--h3:#0b1129;--orb:#f5ecd6}
 .sky svg{position:absolute;inset:auto 0 0;width:100%;height:100%;display:block}
+@media (min-width:480px){.sky svg{width:460px;height:299px;left:50%;margin-left:-230px;overflow:visible}}
 .sky .in{position:relative;max-width:680px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px 122px}
 .sky .date{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:18px}
 .sky .date button{width:44px;height:44px;font-size:26px;line-height:1;border-radius:50%}
@@ -61,10 +62,10 @@ p{margin:0 0 .55em}
     <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <circle cx="332" cy="146" r="32" fill="var(--orb)"/>
       <g class="stars" fill="var(--orb)"><circle cx="292" cy="84" r="1.4"/><circle cx="352" cy="92" r="1.2"/><circle cx="384" cy="74" r="1.4"/><circle cx="268" cy="122" r="1"/><circle cx="386" cy="122" r="1"/><circle cx="318" cy="66" r="1"/></g>
-      <path d="M0 190Q60 160 130 182T270 178T400 170V260H0Z" fill="var(--h1)"/>
-      <path d="M0 214Q80 188 170 208T330 200T400 208V260H0Z" fill="var(--h2)"/>
+      <path d="M-1502 167C-1429 167 -1401 186 -1328 186C-1272 186 -1251 161 -1196 161C-1138 161 -1116 184 -1059 184C-985 184 -956 166 -882 166C-821 166 -798 189 -737 189C-684 189 -663 164 -610 164C-539 164 -512 183 -440 183C-373 183 -347 163 -280 163C-228 163 -208 194 -156 194C-91 194 -66 223 0 190Q60 160 130 182T270 178T400 170C463 189 488 187 551 187C604 187 624 161 677 161C750 161 778 185 850 185C914 185 938 167 1001 167C1054 167 1074 186 1127 186C1200 186 1228 161 1300 161C1364 161 1388 187 1451 187C1504 187 1524 167 1577 167C1650 167 1678 184 1751 184C1814 184 1838 162 1900 162V261H-1800Z" fill="var(--h1)"/>
+      <path d="M-1549 215C-1472 215 -1443 190 -1366 190C-1306 190 -1283 209 -1223 209C-1144 209 -1114 189 -1035 189C-952 189 -920 214 -837 214C-775 214 -751 192 -689 192C-618 192 -591 211 -520 211C-433 211 -400 187 -314 187C-246 187 -221 218 -153 218C-89 218 -64 235 0 214Q80 188 170 208T330 200Q360 188 400 193C463 201 487 210 549 210C622 210 649 188 722 188C807 188 840 214 925 214C988 214 1011 192 1074 192C1147 192 1174 209 1247 209C1332 209 1365 189 1450 189C1512 189 1536 215 1599 215C1672 215 1699 190 1772 190C1857 190 1890 209 1975 209V261H-1800Z" fill="var(--h2)"/>
       <g class="steeple" fill="var(--h3)"><path d="M72 226V204H84V188L90 166L96 188V204H122V230Z"/><path d="M89 158h2v10h-2zM86.5 161h7v2h-7z"/></g>
-      <path d="M0 236Q110 212 210 232T400 226V260H0Z" fill="var(--h3)"/>
+      <path d="M-1564 216C-1489 216 -1460 235 -1385 235C-1310 235 -1281 211 -1205 211C-1107 211 -1069 236 -971 236C-888 236 -856 217 -773 217C-703 217 -676 238 -606 238C-512 238 -476 212 -382 212C-291 212 -256 240 -165 240C-95 240 -69 251 0 236Q110 212 210 232T400 226C486 201 519 214 605 214C675 214 702 233 772 233C868 233 904 214 1000 214C1086 214 1119 239 1205 239C1275 239 1302 213 1372 213C1468 213 1504 233 1601 233C1686 233 1719 216 1805 216C1875 216 1901 238 1972 238V261H-1800Z" fill="var(--h3)"/>
     </svg>
     <div class="in">
       <div class="date"><button id="prev" aria-label="Previous day">‹</button><label><span id="date"></span><input type="date" id="pick" aria-label="Choose a date"></label><button id="next" aria-label="Next day">›</button></div>
