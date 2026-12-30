@@ -410,7 +410,7 @@ $('stepList').onclick = e => { const a = e.target.closest('[data-to]'); if (!a) 
 for (const d of ['dSteps', 'dSet']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
 $('n-set').onclick = () => $('dSet').showModal();
 $('setDone').onclick = () => $('dSet').close();
-$('sWeek').onclick = () => $('dSet').close();
+for (const b of ['sWeek', 'sBack']) $(b).onclick = () => $('dSet').close();
 function apply() {
   document.documentElement.style.setProperty('--fs', P.fs + 'px');
   document.body.classList.toggle('nohelp', !P.help); document.body.classList.toggle('norub', !P.rub);
@@ -430,5 +430,11 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 apply(); route(); connect();
 
 /* ---------- offline copy ---------- */
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  // When a new version arrives just after opening, show it right away instead of on the next visit
+  const had = navigator.serviceWorker.controller, t0 = Date.now(); let used = false;
+  for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { used = true; }, { once: true });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !used && Date.now() - t0 < 20000) location.reload(); });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+}
 }

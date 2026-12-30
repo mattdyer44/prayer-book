@@ -158,16 +158,17 @@ dialog a.i{display:block;padding:10px 0;border-bottom:1px solid var(--line);colo
   <a href="#today" id="n-office"><svg viewBox="0 0 24 24"><path d="M4 19h16M6.5 19a5.5 5.5 0 0 1 11 0M12 6v3M4.5 11.5l2 1.6M19.5 11.5l-2 1.6"/></svg>Pray</a>
   <a href="#plan" id="n-plan"><svg viewBox="0 0 24 24"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6.5h8M12 12.5h8M12 18.5h8"/></svg>Readings</a>
   <a href="#book" id="n-book"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6zM12 6v13"/></svg>Book</a>
-  <button id="n-set"><svg viewBox="0 0 24 24"><path d="M3 18L8 6l5 12M4.7 14h6.6M15 18l3-7 3 7M16 15.8h4"/></svg>Text</button>
+  <button id="n-set"><svg viewBox="0 0 24 24"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/></svg>Settings</button>
 </div></nav>
 <dialog id="dSteps" aria-label="Steps"><h2>Go to</h2><div id="stepList"></div></dialog>
-<dialog id="dSet" aria-label="Settings"><h2>Text and settings</h2>
+<dialog id="dSet" aria-label="Settings"><h2>Settings</h2>
+  <div class="set"><span>Prayers for each weekday</span><a class="btn" id="sWeek" href="#book-week">Choose</a></div>
   <div class="set"><span>Text size</span><span class="row"><button class="btn" id="sm" aria-label="Smaller text">A−</button><button class="btn" id="lg" aria-label="Larger text">A+</button></span></div>
   <label class="set"><span>Show short explanations</span><input type="checkbox" id="sHelp"></label>
   <label class="set"><span>Show the book’s instructions (in red)</span><input type="checkbox" id="sRub"></label>
   <label class="set"><span>Always open the Litany</span><input type="checkbox" id="sLit"></label>
   <div class="set"><span>Weekday Bible readings at</span><select id="sAt" aria-label="Weekday Bible readings at"><option value="m">Morning</option><option value="e">Evening</option></select></div>
-  <div class="set"><span>Prayers for each weekday</span><a class="btn" id="sWeek" href="#book-week">Choose</a></div>
+  <div class="set"><span>Back up or restore progress</span><a class="btn" id="sBack" href="#backup">Open</a></div>
   <p class="small" id="sync" style="margin-top:14px"></p>
   <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn on" id="setDone">Done</button></div>
 </dialog>
