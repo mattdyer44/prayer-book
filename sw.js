@@ -1,5 +1,5 @@
 // Keeps a full copy of the prayer book on the phone. The version changes whenever any file does.
-const VERSION = 'prayer-book-00f3cdde49';
+const VERSION = 'prayer-book-eaeaaefee5';
 const FILES = ["app.js", "bible-books.json", "bible.json", "book.json", "calendar.js", "garamond-italic.woff2", "garamond.woff2", "holy-lessons.json", "icon-180.png", "icon-512.png", "index.html", "manifest.webmanifest", "offices.json", "plan.json", "propers.json", "psalter.json"];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION)
   .then(c => c.addAll(['./', ...FILES].map(f => new Request(f, { cache: 'reload' }))))

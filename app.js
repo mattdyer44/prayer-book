@@ -148,7 +148,7 @@ async function renderOffice() {
     return s.optional ? `<section class="step" id="s-${s.id}" data-t="${esc(title)}"><details ${s.id === 'litany' && P.lit ? 'open' : ''}><summary>${head}</summary>${help}<div class="body">${inner}</div></details>${help && `<p class="help">Optional.</p>`}</section>`
       : `<section class="step" id="s-${s.id}" data-t="${esc(title)}">${head}${help}<div class="body">${inner}</div></section>`;
   }).join('');
-  $('steps').innerHTML = html + `<p class="end">Here ends ${eve ? 'Evening' : 'Morning'} Prayer.</p>`;
+  $('steps').innerHTML = html + `<p class="end">Here ends ${eve ? 'Evening' : 'Morning'} Prayer.</p><p class="small" style="text-align:center;margin-top:18px"><a href="#book-app">About this app</a></p>`;
   for (const el of $('steps').querySelectorAll('[data-pass]')) {
     const v = el.dataset.pass; if (!v) continue;
     el.innerHTML = '<p class="small">Loading…</p>';
@@ -198,8 +198,17 @@ async function renderBook(sub) {
       m.innerHTML = `<h1 class="big">The Book of Common Prayer</h1><p class="small" style="margin:6px 0 0">Reformed Episcopal Church, 1874, in contemporary language. An unofficial edition.</p>
         <input id="q" type="search" placeholder="Search the book" aria-label="Search the book"><div id="hits"></div>
         <div class="list" id="toc">${order.map(k => `<h2>${k}</h2>` + (k === 'Sunday and season' ? '<a class="i" href="#calendar">Calendar of the church year</a>' : '') + g[k].map(s => `<a class="i" href="#book-${s.id}">${esc(s.title)}</a>`).join('')).join('')}
-        <h2>Scripture</h2><a class="i" href="#bible">Berean Standard Bible</a></div>`;
+        <h2>Scripture</h2><a class="i" href="#bible">Berean Standard Bible</a>
+        <h2>About</h2><a class="i" href="#book-app">About this app</a></div>`;
       $('q').value = q; $('q').oninput = e => { q = e.target.value; find(B); }; find(B);
+      return;
+    }
+    if (sub === 'app') {
+      m.innerHTML = shell('') + `<h1 class="big" style="margin-bottom:14px">About this app</h1>
+        <p>This is an unofficial, modernized adaptation of the 1874 Book of Common Prayer of the Reformed Episcopal Church. That church did not produce, review, or endorse it.</p>
+        <p>The adaptation and this app were made by Matt Dyer with the help of AI. Mistakes are possible. If you find one, please email <a href="mailto:matt@beingredeemed.com?subject=Prayer%20book%20correction">matt@beingredeemed.com</a> with the service or page where you saw it.</p>
+        <p>The 1874 Book of Common Prayer is in the public domain. Scripture is from the Berean Standard Bible, which is also in the public domain. The weekday reading plan is new and isn’t part of the 1874 book.</p>
+        <p>The app has no ads, accounts, or tracking code. Your checkmarks and settings stay on your device.</p>`;
       return;
     }
     if (sub === 'calendar') return renderCalendar(m);
